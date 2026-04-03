@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galen Ghufron Wibowo — Aspiring Network Engineer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { inter: ['Inter', 'sans-serif'] },
+          colors: {
+            base: '#050505',
+            surface: '#0a0a0a',
+            card: '#111111',
+            border: '#1a1a1a',
+            muted: '#666666',
+            subtle: '#999999',
+            light: '#e5e5e5',
+            accent: '#c8c8c8',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #050505;
+      color: #e5e5e5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: #050505; }
+    ::-webkit-scrollbar-thumb { background: #333; border-radius: 99px; }
+
+    .noise::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      pointer-events: none;
+      opacity: 0.025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    .project-card {
+      border: 1px solid #1a1a1a;
+      transition: border-color 0.4s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), background 0.4s ease;
+    }
+    .project-card:hover {
+      border-color: #333;
+      transform: translateY(-2px);
+      background: #141414;
+    }
+
+    .project-card-interactive {
+      border: 1px solid #1a1a1a;
+      transition: border-color 0.4s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), background 0.4s ease;
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+    .project-card-interactive:hover {
+      border-color: #444;
+      transform: translateY(-3px);
+      background: #151515;
+    }
+    .project-card-interactive .card-arrow {
+      opacity: 0;
+      transform: translate(-4px, 4px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    .project-card-interactive:hover .card-arrow {
+      opacity: 1;
+      transform: translate(0, 0);
+    }
+
+    .skill-tag {
+      border: 1px solid #1a1a1a;
+      transition: border-color 0.3s ease, color 0.3s ease, background 0.3s ease;
+    }
+    .skill-tag:hover {
+      border-color: #444;
+      color: #fff;
+      background: #151515;
+    }
+
+    .nav-link {
+      position: relative;
+      color: #666;
+      transition: color 0.3s ease;
+    }
+    .nav-link:hover { color: #e5e5e5; }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: #e5e5e5;
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover::after { width: 100%; }
+
+    .cta-btn {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid #2a2a2a;
+      transition: border-color 0.4s ease, color 0.4s ease;
+    }
+    .cta-btn:hover { border-color: #555; color: #fff; }
+    .cta-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: #fff;
+      transform: translateY(100%);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .cta-btn:hover::before { transform: translateY(0); }
+    .cta-btn span { position: relative; z-index: 1; }
+    .cta-btn:hover span { color: #050505; }
+
+    .ghost-btn { color: #666; transition: color 0.3s ease; }
+    .ghost-btn:hover { color: #e5e5e5; }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+    .pulse-dot { animation: pulse-dot 2s ease-in-out infinite; }
+
+    .mobile-menu {
+      transform: translateX(100%);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .mobile-menu.open { transform: translateX(0); }
+
+    .section-num {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      color: #333;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .contact-link {
+      border-bottom: 1px solid #1a1a1a;
+      transition: border-color 0.3s ease, color 0.3s ease;
+    }
+    .contact-link:hover {
+      border-color: #555;
+      color: #fff;
+    }
+  </style>
+</head>
+
+<body class="noise">
+
+  <!-- ========== NAVIGATION ========== -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
+    <div class="max-w-6xl mx-auto px-6 md:px-10">
+      <div class="flex items-center justify-between h-16 md:h-20">
+        <a href="#home" class="text-sm font-medium tracking-tight text-light">
+          ggw<span class="text-muted">.</span>
+        </a>
+        <div class="hidden md:flex items-center gap-8">
+          <a href="#about" class="nav-link text-[13px] font-medium tracking-wide">About</a>
+          <a href="#projects" class="nav-link text-[13px] font-medium tracking-wide">Projects</a>
+          <a href="#skills" class="nav-link text-[13px] font-medium tracking-wide">Skills</a>
+          <a href="#contact" class="nav-link text-[13px] font-medium tracking-wide">Contact</a>
+        </div>
+        <div class="hidden md:flex items-center gap-2">
+          <div class="w-1.5 h-1.5 rounded-full bg-emerald-500 pulse-dot"></div>
+          <span class="text-[11px] text-muted font-medium tracking-wide">Open to learn</span>
+        </div>
+        <button id="menuToggle" class="md:hidden flex flex-col gap-1.5 p-2" aria-label="Menu">
+          <span class="block w-5 h-px bg-light transition-all duration-300" id="bar1"></span>
+          <span class="block w-5 h-px bg-light transition-all duration-300" id="bar2"></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="mobile-menu fixed inset-0 z-40 bg-base flex flex-col items-center justify-center gap-8">
+    <a href="#home" class="text-2xl font-light text-subtle hover:text-light transition-colors" onclick="closeMenu()">Home</a>
+    <a href="#about" class="text-2xl font-light text-subtle hover:text-light transition-colors" onclick="closeMenu()">About</a>
+    <a href="#projects" class="text-2xl font-light text-subtle hover:text-light transition-colors" onclick="closeMenu()">Projects</a>
+    <a href="#skills" class="text-2xl font-light text-subtle hover:text-light transition-colors" onclick="closeMenu()">Skills</a>
+    <a href="#contact" class="text-2xl font-light text-subtle hover:text-light transition-colors" onclick="closeMenu()">Contact</a>
+    <div class="flex items-center gap-2 mt-4">
+      <div class="w-1.5 h-1.5 rounded-full bg-emerald-500 pulse-dot"></div>
+      <span class="text-xs text-muted font-medium tracking-wide">Open to learn</span>
+    </div>
+  </div>
+
+  <!-- ========== HERO / HOME ========== -->
+  <section id="home" class="min-h-screen flex items-end pb-20 md:pb-28 relative">
+    <div class="absolute top-1/4 right-1/4 w-[400px] h-[400px] rounded-full opacity-[0.03] pointer-events-none" style="background: radial-gradient(circle, #fff 0%, transparent 70%);"></div>
+
+    <div class="max-w-6xl mx-auto px-6 md:px-10 w-full">
+      <div class="mb-6 reveal">
+        <span class="section-num">01 — HOME</span>
+      </div>
+
+      <h1 class="text-[40px] md:text-[72px] lg:text-[88px] font-medium leading-[0.95] tracking-tight text-light reveal reveal-delay-1">
+        Galen Ghufron<br>
+        <span class="text-subtle">Wibowo</span>
+      </h1>
+
+      <div class="mt-6 md:mt-8 flex flex-col md:flex-row md:items-end md:justify-between gap-8">
+        <div class="reveal reveal-delay-2">
+          <p class="text-[15px] md:text-base text-subtle leading-relaxed max-w-md">
+            Aspiring Network Engineer & student at SMKN 13 Bandung. 
+            Building things at the intersection of infrastructure and curiosity — 
+            just a 16-year-old student learning by doing.
+          </p>
+        </div>
+
+        <div class="reveal reveal-delay-3 flex items-center gap-4">
+          <a href="#projects" class="cta-btn inline-flex items-center gap-2 px-6 py-3 rounded-full text-[13px] font-medium tracking-wide text-light">
+            <span>See My Projects</span>
+            <iconify-icon icon="lucide:arrow-down-right" width="14" class="relative z-10"></iconify-icon>
+          </a>
+          <a href="#contact" class="ghost-btn text-[13px] font-medium tracking-wide">
+            Let's Connect →
+          </a>
+        </div>
+      </div>
+
+      <div class="reveal reveal-delay-4 mt-16 md:mt-24 flex items-center gap-3">
+        <div class="w-px h-8 bg-border"></div>
+        <span class="text-[11px] text-muted tracking-widest font-medium">SCROLL</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== ABOUT ME ========== -->
+  <section id="about" class="py-24 md:py-40">
+    <div class="max-w-6xl mx-auto px-6 md:px-10">
+      <div class="mb-12 reveal">
+        <span class="section-num">02 — ABOUT</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20">
+        <div class="lg:col-span-7 reveal reveal-delay-1">
+          <h2 class="text-3xl md:text-[40px] font-medium tracking-tight text-light leading-tight mb-8">
+            A 16-year-old who believes<br class="hidden md:block"> infrastructure is everything.
+          </h2>
+          <div class="space-y-5 text-[15px] text-subtle leading-relaxed">
+            <p>
+              I'm Galen — a student at <span class="text-light font-medium">SMKN 13 Bandung</span>, 
+              currently 16 years old, with a deep curiosity for how networks, servers, and systems 
+              work behind the scenes. My journey started from tinkering with home routers, and now 
+              I'm actively learning networking fundamentals and Linux administration.
+            </p>
+            <p>
+              I also run a small coffee business called <span class="text-light font-medium">Kave</span> — 
+              a brand I built from scratch. Handling everything from product sourcing to branding 
+              and a web presence taught me that technical skill and business sense go hand in hand. 
+              Kave isn't just coffee; it's my proof that building something real starts with 
+              showing up consistently.
+            </p>
+            <p>
+              I'm not an expert yet — and I'm honest about that. But I'm learning every day, 
+              breaking things, fixing them, and documenting the process.
+            </p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 space-y-4">
+          <div class="reveal reveal-delay-2 p-6 rounded-xl border border-border bg-card/50">
+            <div class="text-[11px] text-muted font-medium tracking-widest mb-4 uppercase">Profile</div>
+            <div class="space-y-3">
+              <div class="flex justify-between items-center">
+                <span class="text-[13px] text-subtle">Name</span>
+                <span class="text-[13px] text-light font-medium">Galen Ghufron Wibowo</span>
+              </div>
+              <div class="w-full h-px bg-border"></div>
+              <div class="flex justify-between items-center">
+                <span class="text-[13px] text-subtle">Age</span>
+                <span class="text-[13px] text-light font-medium">16</span>
+              </div>
+              <div class="w-full h-px bg-border"></div>
+              <div class="flex justify-between items-center">
+                <span class="text-[13px] text-subtle">School</span>
+                <span class="text-[13px] text-light font-medium">SMKN 13 Bandung</span>
+              </div>
+              <div class="w-full h-px bg-border"></div>
+              <div class="flex justify-between items-center">
+                <span class="text-[13px] text-subtle">Role</span>
+                <span class="text-[13px] text-light font-medium">Aspiring Network Engineer</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="reveal reveal-delay-3 p-6 rounded-xl border border-border bg-card/50">
+            <div class="text-[11px] text-muted font-medium tracking-widest mb-4 uppercase">Kave — Coffee Business</div>
+            <div class="space-y-3 text-[13px] text-subtle leading-relaxed">
+              <p>A small-batch coffee brand I founded and manage independently — from product curation to digital presence.</p>
+              <div class="flex flex-wrap gap-2 pt-1">
+                <span class="text-[11px] px-2.5 py-1 rounded-full border border-border text-muted font-medium">Brand Building</span>
+                <span class="text-[11px] px-2.5 py-1 rounded-full border border-border text-muted font-medium">Product Mgmt</span>
+                <span class="text-[11px] px-2.5 py-1 rounded-full border border-border text-muted font-medium">Web Presence</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="reveal reveal-delay-4 p-6 rounded-xl border border-border bg-card/50">
+            <div class="text-[11px] text-muted font-medium tracking-widest mb-4 uppercase">Interests</div>
+            <div class="flex flex-wrap gap-2">
+              <span class="text-[11px] px-2.5 py-1 rounded-full border border-border text-muted font-medium">Network Infra</span>
+              <span class="text-[11px] px-2.5 py-1 rounded-full border border-border text-muted font-medium">Linux</span>
+              <span class="text-[11px] px-2.5 py-1 rounded-full border border-border text-muted font-medium">Self-Hosting</span>
+              <span class="text-[11px] px-2.5 py-1 rounded-full border border-border text-muted font-medium">Coffee</span>
+              <span class="text-[11px] px-2.5 py-1 rounded-full border border-border text-muted font-medium">Entrepreneurship</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PROJECTS ========== -->
+  <section id="projects" class="py-24 md:py-40 border-t border-border">
+    <div class="max-w-6xl mx-auto px-6 md:px-10">
+      <div class="mb-4 reveal">
+        <span class="section-num">03 — PROJECTS</span>
+      </div>
+
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-14">
+        <h2 class="text-3xl md:text-[40px] font-medium tracking-tight text-light leading-tight reveal reveal-delay-1">
+          Ongoing Projects
+        </h2>
+        <p class="text-[13px] text-muted max-w-xs reveal reveal-delay-2">
+          Things I'm currently building and learning. No finished products — just honest progress.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+        <!-- Card 1 -->
+        <div class="project-card rounded-xl p-7 md:p-8 bg-card/30 reveal reveal-delay-1 group">
+          <div class="flex items-start justify-between mb-5">
+            <div class="w-10 h-10 rounded-lg bg-border/60 flex items-center justify-center group-hover:bg-border transition-colors duration-300">
+              <iconify-icon icon="lucide:network" width="18" class="text-subtle group-hover:text-light transition-colors"></iconify-icon>
+            </div>
+            <span class="text-[10px] font-medium tracking-widest text-muted uppercase px-2.5 py-1 rounded-full border border-border">In Progress</span>
+          </div>
+          <h3 class="text-lg font-medium text-light tracking-tight mb-2">Home Lab Networking</h3>
+          <p class="text-[14px] text-subtle leading-relaxed mb-5">
+            Setting up a small home lab to practice network topology, VLAN configuration, routing, and basic firewall rules using consumer-grade hardware and virtualization.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <span class="text-[11px] px-2.5 py-1 rounded-full border border-border text-muted font-medium">VLANs</span>
+            <span class="text-[11px] px-2.5 py-1 rounded-full border border-border text-muted font-medium">Routing</span>
+            <span class="text-[11px] px-2.5 py-1 rounded-full border border-border text-muted font-medium">Virtualization</span>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="project-card rounded-xl p-7 md:p-8 bg-card/30 reveal reveal-delay-2 group">
+          <div class="flex items-start justify-between mb-5">
+            <div class="w-10 h-10 rounded-lg bg-border/60 flex items-center justify-center group-hover:bg-border transition-colors duration-300">
+              <iconify-icon icon="lucide:terminal" width="18" class="text-subtle group-hover:text-light transition-colors"></iconify-icon>
+            </div>
+            <span class="text-[10px] font-medium tracking-widest text-muted uppercase px-2.5 py-1 rounded-full border border-border">In Progress</span>
+          </div>
+          <h3 class="text-lg font-medium text-light tracking-tight mb-2">Linux Server Setup</h3>
+          <p class="text-[14px] text-subtle leading-relaxed mb-5">
+            Learning to configure a headless Linux server from scratch — managing packages, setting up SSH, basic hardening, and understanding how services run under the hood.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <span class="text-[11px] px-2.5 py-1 rounded-full border border-border text-muted font-medium">Ubuntu</span>
+            <span class="text-[11px] px-2.5 py-1 rounded-full border border-border text-muted font-medium">SSH</span>
+            <span class="text-[11px] px-2.5 py-1 rounded-full border border-border text-muted font-medium">CLI</span>
+          </div>
+        </div>
+
+        <!-- Card 3 — Kave Website (INTERACTIVE / Clickable) -->
+        <a href="https://kave-coffe.vercel.app" target="_blank" rel="noopener" class="project-card-interactive rounded-xl p-7 md:p-8 bg-card/30 reveal reveal-delay-3 group md:col-span-2">
+          <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-5">
+            <div class="flex-1">
+              <div class="flex items-start justify-between mb-5">
+                <div class="w-10 h-10 rounded-lg bg-border/60 flex items-center justify-center group-hover:bg-border transition-colors duration-300">
+                  <iconify-icon icon="lucide:globe" width="18" class="text-subtle group-hover:text-light transition-colors"></iconify-icon>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span class="text-[10px] font-medium tracking-widest text-emerald-500/80 uppercase px-2.5 py-1 rounded-full border border-emerald-500/20">Live</span>
+                  <iconify-icon icon="lucide:arrow-up-right" width="16" class="text-muted group-hover:text-light transition-colors card-arrow"></iconify-icon>
+                </div>
+              </div>
+              <h3 class="text-lg font-medium text-light tracking-tight mb-2 group-hover:text-white transition-colors">Kave Business Website</h3>
+              <p class="text-[14px] text-subtle leading-relaxed mb-5 max-w-xl">
+                Designed and deployed the official website for Kave — built with React + Vite for the frontend and Node.js powering the backend. Handling domain, hosting on Vercel, and maintaining the online presence as a one-person operation.
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <span class="text-[11px] px-2.5 py-1 rounded-full border border-border text-muted font-medium">React</span>
+                <span class="text-[11px] px-2.5 py-1 rounded-full border border-border text-muted font-medium">Vite</span>
+                <span class="text-[11px] px-2.5 py-1 rounded-full border border-border text-muted font-medium">Node.js</span>
+                <span class="text-[11px] px-2.5 py-1 rounded-full border border-border text-muted font-medium">Vercel</span>
+                <span class="text-[11px] px-2.5 py-1 rounded-full border border-border text-muted font-medium">DNS</span>
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <!-- Card 4 -->
+        <div class="project-card rounded-xl p-7 md:p-8 bg-card/30 reveal reveal-delay-4 group">
+          <div class="flex items-start justify-between mb-5">
+            <div class="w-10 h-10 rounded-lg bg-border/60 flex items-center justify-center group-hover:bg-border transition-colors duration-300">
+              <iconify-icon icon="lucide:target" width="18" class="text-subtle group-hover:text-light transition-colors"></iconify-icon>
+            </div>
+            <span class="text-[10px] font-medium tracking-widest text-muted uppercase px-2.5 py-1 rounded-full border border-border">Goal</span>
+          </div>
+          <h3 class="text-lg font-medium text-light tracking-tight mb-2">Learning Goals</h3>
+          <p class="text-[14px] text-subtle leading-relaxed mb-5">
+            A personal roadmap: CCNA prep, containerization with Docker, basic scripting (Bash/Python), and eventually contributing to open-source networking tools.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <span class="text-[11px] px-2.5 py-1 rounded-full border border-border text-muted font-medium">CCNA</span>
+            <span class="text-[11px] px-2.5 py-1 rounded-full border border-border text-muted font-medium">Docker</span>
+            <span class="text-[11px] px-2.5 py-1 rounded-full border border-border text-muted font-medium">Bash</span>
+          </div>
+        </div>
+
+        <!-- Spacer card for grid balance on mobile -->
+        <div class="hidden md:block"></div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SKILLS ========== -->
+  <section id="skills" class="py-24 md:py-40 border-t border-border">
+    <div class="max-w-6xl mx-auto px-6 md:px-10">
+      <div class="mb-4 reveal">
+        <span class="section-num">04 — SKILLS</span>
+      </div>
+
+      <h2 class="text-3xl md:text-[40px] font-medium tracking-tight text-light leading-tight mb-14 reveal reveal-delay-1">
+        What I'm working with
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-px bg-border rounded-xl overflow-hidden reveal reveal-delay-2">
+
+        <!-- Skill 1 -->
+        <div class="bg-base p-8 md:p-10 group hover:bg-card/50 transition-colors duration-300">
+          <div class="flex items-center gap-3 mb-4">
+            <iconify-icon icon="lucide:network" width="18" class="text-muted group-hover:text-light transition-colors duration-300"></iconify-icon>
+            <h3 class="text-base font-medium text-light tracking-tight">Networking Fundamentals</h3>
+          </div>
+          <p class="text-[13px] text-subtle leading-relaxed mb-5">
+            Understanding OSI model, IP addressing, subnetting, VLANs, and basic routing concepts through hands-on practice.
+          </p>
+          <div class="flex items-center gap-3">
+            <div class="flex-1 h-1 rounded-full bg-border overflow-hidden">
+              <div class="h-full rounded-full bg-light/30 skill-bar" data-width="35" style="width: 0%; transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.3s;"></div>
+            </div>
+            <span class="text-[11px] text-muted font-medium tabular-nums">Learning</span>
+          </div>
+        </div>
+
+        <!-- Skill 2 -->
+        <div class="bg-base p-8 md:p-10 group hover:bg-card/50 transition-colors duration-300">
+          <div class="flex items-center gap-3 mb-4">
+            <iconify-icon icon="lucide:terminal-square" width="18" class="text-muted group-hover:text-light transition-colors duration-300"></iconify-icon>
+            <h3 class="text-base font-medium text-light tracking-tight">Linux Basics</h3>
+          </div>
+          <p class="text-[13px] text-subtle leading-relaxed mb-5">
+            Navigating the filesystem, managing users and permissions, working with package managers, and basic server administration via CLI.
+          </p>
+          <div class="flex items-center gap-3">
+            <div class="flex-1 h-1 rounded-full bg-border overflow-hidden">
+              <div class="h-full rounded-full bg-light/30 skill-bar" data-width="30" style="width: 0%; transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.4s;"></div>
+            </div>
+            <span class="text-[11px] text-muted font-medium tabular-nums">Learning</span>
+          </div>
+        </div>
+
+        <!-- Skill 3 -->
+        <div class="bg-base p-8 md:p-10 group hover:bg-card/50 transition-colors duration-300">
+          <div class="flex items-center gap-3 mb-4">
+            <iconify-icon icon="lucide:server" width="18" class="text-muted group-hover:text-light transition-colors duration-300"></iconify-icon>
+            <h3 class="text-base font-medium text-light tracking-tight">Web Hosting & Deployment</h3>
+          </div>
+          <p class="text-[13px] text-subtle leading-relaxed mb-5">
+            Practical experience deploying websites, configuring DNS records, managing hosting platforms like Vercel, and maintaining uptime.
+          </p>
+          <div class="flex items-center gap-3">
+            <div class="flex-1 h-1 rounded-full bg-border overflow-hidden">
+              <div class="h-full rounded-full bg-light/30 skill-bar" data-width="50" style="width: 0%; transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.5s;"></div>
+            </div>
+            <span class="text-[11px] text-muted font-medium tabular-nums">Intermediate</span>
+          </div>
+        </div>
+
+        <!-- Skill 4 -->
+        <div class="bg-base p-8 md:p-10 group hover:bg-card/50 transition-colors duration-300">
+          <div class="flex items-center gap-3 mb-4">
+            <iconify-icon icon="lucide:briefcase" width="18" class="text-muted group-hover:text-light transition-colors duration-300"></iconify-icon>
+            <h3 class="text-base font-medium text-light tracking-tight">Business Management</h3>
+          </div>
+          <p class="text-[13px] text-subtle leading-relaxed mb-5">
+            Running Kave taught me product sourcing, branding, customer communication, financial tracking, and building a first small business from zero.
+          </p>
+          <div class="flex items-center gap-3">
+            <div class="flex-1 h-1 rounded-full bg-border overflow-hidden">
+              <div class="h-full rounded-full bg-light/30 skill-bar" data-width="55" style="width: 0%; transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.6s;"></div>
+            </div>
+            <span class="text-[11px] text-muted font-medium tabular-nums">Intermediate</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Tools -->
+      <div class="mt-10 reveal reveal-delay-3">
+        <p class="text-[11px] text-muted font-medium tracking-widest uppercase mb-5">Tools I Use</p>
+        <div class="flex flex-wrap gap-2">
+          <span class="skill-tag text-[12px] px-4 py-2 rounded-full text-subtle font-medium cursor-default">Ubuntu</span>
+          <span class="skill-tag text-[12px] px-4 py-2 rounded-full text-subtle font-medium cursor-default">Oracle VM</span>
+          <span class="skill-tag text-[12px] px-4 py-2 rounded-full text-subtle font-medium cursor-default">Cisco Packet Tracer</span>
+          <span class="skill-tag text-[12px] px-4 py-2 rounded-full text-subtle font-medium cursor-default">VS Code</span>
+          <span class="skill-tag text-[12px] px-4 py-2 rounded-full text-subtle font-medium cursor-default">Git</span>
+          <span class="skill-tag text-[12px] px-4 py-2 rounded-full text-subtle font-medium cursor-default">Figma</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CONTACT ========== -->
+  <section id="contact" class="py-24 md:py-40 border-t border-border">
+    <div class="max-w-6xl mx-auto px-6 md:px-10">
+      <div class="mb-4 reveal">
+        <span class="section-num">05 — CONTACT</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20">
+        <div class="lg:col-span-5 reveal reveal-delay-1">
+          <h2 class="text-3xl md:text-[40px] font-medium tracking-tight text-light leading-tight mb-6">
+            Let's connect.
+          </h2>
+          <p class="text-[15px] text-subtle leading-relaxed">
+            I'm always open to conversations about networking, Linux, self-hosting, 
+            or even coffee. Whether you want to collaborate, share knowledge, or just say hi — 
+            feel free to reach out through any of these.
+          </p>
+        </div>
+
+        <div class="lg:col-span-7 reveal reveal-delay-2">
+          <div class="space-y-0 divide-y divide-border">
+
+            <a href="https://github.com/Gallagerss" target="_blank" rel="noopener" class="contact-link flex items-center justify-between py-5 group">
+              <div class="flex items-center gap-4">
+                <iconify-icon icon="lucide:github" width="18" class="text-muted group-hover:text-light transition-colors"></iconify-icon>
+                <div>
+                  <div class="text-[11px] text-muted font-medium tracking-widest uppercase mb-0.5">GitHub</div>
+                  <div class="text-[14px] text-subtle group-hover:text-light transition-colors">Gallagerss</div>
+                </div>
+              </div>
+              <iconify-icon icon="lucide:arrow-up-right" width="14" class="text-muted group-hover:text-light transition-colors opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all duration-300"></iconify-icon>
+            </a>
+
+            <a href="https://discord.com/users/nightwentdark" target="_blank" rel="noopener" class="contact-link flex items-center justify-between py-5 group">
+              <div class="flex items-center gap-4">
+                <iconify-icon icon="simple-icons:discord" width="18" class="text-muted group-hover:text-light transition-colors"></iconify-icon>
+                <div>
+                  <div class="text-[11px] text-muted font-medium tracking-widest uppercase mb-0.5">Discord</div>
+                  <div class="text-[14px] text-subtle group-hover:text-light transition-colors">nightwentdark</div>
+                </div>
+              </div>
+              <iconify-icon icon="lucide:arrow-up-right" width="14" class="text-muted group-hover:text-light transition-colors opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all duration-300"></iconify-icon>
+            </a>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="py-10 border-t border-border">
+    <div class="max-w-6xl mx-auto px-6 md:px-10">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+        <div class="text-[12px] text-muted font-medium">
+          © 2025 Galen Ghufron Wibowo. Built from scratch.
+        </div>
+        <div class="flex items-center gap-1 text-[12px] text-muted font-medium">
+          <span>Bandung, Indonesia</span>
+          <span class="mx-2 text-border">·</span>
+          <div class="w-1.5 h-1.5 rounded-full bg-emerald-500 pulse-dot"></div>
+          <span class="ml-1">Still learning</span>
+        </div>
+        <a href="#home" class="ghost-btn text-[12px] font-medium flex items-center gap-1">
+          Back to top <iconify-icon icon="lucide:arrow-up" width="12"></iconify-icon>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========== SCRIPTS ========== -->
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          const bars = entry.target.querySelectorAll('.skill-bar');
+          bars.forEach(bar => {
+            const width = bar.getAttribute('data-width');
+            if (width) setTimeout(() => { bar.style.width = width + '%'; }, 100);
+          });
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    const skillSection = document.getElementById('skills');
+    if (skillSection) {
+      const skillObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            document.querySelectorAll('.skill-bar').forEach(bar => {
+              const width = bar.getAttribute('data-width');
+              if (width) bar.style.width = width + '%';
+            });
+          }
+        });
+      }, { threshold: 0.2 });
+      skillObserver.observe(skillSection);
+    }
+
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 60) {
+        navbar.style.background = 'rgba(5, 5, 5, 0.85)';
+        navbar.style.backdropFilter = 'blur(12px)';
+        navbar.style.WebkitBackdropFilter = 'blur(12px)';
+      } else {
+        navbar.style.background = 'transparent';
+        navbar.style.backdropFilter = 'none';
+        navbar.style.WebkitBackdropFilter = 'none';
+      }
+    });
+
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const bar1 = document.getElementById('bar1');
+    const bar2 = document.getElementById('bar2');
+    let menuOpen = false;
+
+    menuToggle.addEventListener('click', () => {
+      menuOpen = !menuOpen;
+      if (menuOpen) {
+        mobileMenu.classList.add('open');
+        bar1.style.transform = 'rotate(45deg) translate(2px, 2px)';
+        bar2.style.transform = 'rotate(-45deg) translate(2px, -2px)';
+        document.body.style.overflow = 'hidden';
+      } else {
+        closeMenu();
+      }
+    });
+
+    function closeMenu() {
+      menuOpen = false;
+      mobileMenu.classList.remove('open');
+      bar1.style.transform = 'none';
+      bar2.style.transform = 'none';
+      document.body.style.overflow = '';
+    }
+
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 120;
+        if (window.scrollY >= sectionTop) current = section.getAttribute('id');
+      });
+      navLinks.forEach(link => {
+        link.style.color = '';
+        if (link.getAttribute('href') === '#' + current) link.style.color = '#e5e5e5';
+      });
+    });
+  </script>
+
+</body>
+</html>
